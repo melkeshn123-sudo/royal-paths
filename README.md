@@ -3,7 +3,7 @@
 A personal product project exploring how to retain players who get stuck in the mobile game **Royal Match**.
 
 It has two parts:
-1. **[Feature teardown (PDF)](royal-paths-teardown.pdf):** Problem definition (1,000 App Store reviews from Turkey and the US), the *Jester's Circus* side path design, 900-coin pricing rationale, and A/B/C test plan.
+1. **[Feature teardown (PDF)](royal-paths-teardown.pdf):** Problem definition (1,000 App Store reviews from Turkey and the US), the *Jester's Circus* side path design, comparison with Royal Match's current events and teams, 900-coin pricing rationale, and A/B/C test plan.
 2. **[A/B/C test notebook](royal_paths_abc_test.ipynb):** Experiment simulation and statistical analysis in Python on 138,000 simulated players (about 46,000 per group).
 
 > **Note:** All players in the test are simulated. This project uses no Royal Match player data and is not affiliated with Dream Games.
@@ -23,6 +23,12 @@ Can a themed side path opening at the first hard level (Level 39) increase 30-da
 
 * **Decision:** Launch **Variant B** (the side path with preset decorations).
 * **Main lesson:** Staying longer adds only about **1.2%** to revenue on its own; most of the lift comes from stage sales. The side path pays off as long as one 900-coin stage replaces fewer than **~1.4** extra-move purchases, making substitution rate the first metric to watch in a live test.
+* **Does it halve the price of moves?** For a player who uses both packs, yes: 450 coins per pack instead of 900. Revenue still rises as long as a stage replaces fewer than **~1.4** purchases out of a possible 2. If it replaced both, revenue would fall by about 10%. This rests on my assumptions.
+* **Limit of the test for C:** I assumed a small true gain of 0.3 points for player choice, and this sample was too small to find it (11% of 500 repeated tests did). A real test would need about 516,000 players per group for C.
+
+## How It Differs from Current Events
+
+Hidden Temple and Magic Cauldron also open at level 39, but players earn their pickaxes and elixirs by beating levels, so progress can slow when they are stuck. Royal Paths needs no win on the main path, and it gives extra moves to return with. The teardown compares it with teams and four events.
 
 ![Simulated effect of the side path by player segment](results.png)
 
