@@ -6,9 +6,10 @@ A personal product project on the mobile game **Royal Match**. It looks at two m
 | :--- | :--- | :--- |
 | Keep stuck players | A themed side path that opens at the first hard level (level 39) | Test 1 |
 | Bring back players who left | One of their finished rooms in a playful mess, with 500 coins to collect | Test 2 |
+| Do both | Side path and messy room in the same game | Test 3 |
 
 1. **[Feature teardown (PDF)](royal-paths-teardown.pdf):** the problem in 1,000 App Store reviews from Turkey and the US, both ideas, a comparison with current events and teams, pricing and test plans.
-2. **[Test notebook](royal_paths_abc_test.ipynb):** both A/B/C tests, simulated and analysed in Python.
+2. **[Test notebook](royal_paths_abc_test.ipynb):** three A/B/C tests, simulated and analysed in Python.
 
 > **Note:** All players in the tests are simulated, and the results depend on my assumptions. This project uses no Royal Match player data and is not affiliated with Dream Games.
 
@@ -45,6 +46,22 @@ A personal product project on the mobile game **Royal Match**. It looks at two m
 
 ![Simulated effect of the messy room on returning players](results_returning_players.png)
 
+## Test 3: Do the two ideas work together?
+
+501,000 simulated players, followed for 60 days. A: today's game. B: side path. C: side path and messy room.
+
+| Check | Active after 60 days (97.5% CI) | Paid coins per player (95% CI) |
+| :--- | :--- | :--- |
+| **Both vs today's game (C vs A)** | +1.57 points (+1.21 to +1.93) | +7.9% (+4.8% to +10.9%) |
+| **Both vs side path only (C vs B)** | +0.38 points (+0.01 to +0.74) | -1.5% (-4.3% to +1.2%) |
+
+**Decision:** launch the side path first and add the messy room as a second step. Most of the gain comes from the side path, and the room passes only narrowly.
+
+* **Do they add up?** Almost. Together they gain 1.40 points in a larger simulation, against 1.47 for the two added up.
+* **Limit:** I assumed no extra boost from having both. A real test should also include a group with the room alone.
+
+![Simulated effect of both ideas together](results_both_ideas.png)
+
 ---
 
 ## How to Run
@@ -60,4 +77,5 @@ jupyter notebook royal_paths_abc_test.ipynb
 - `royal_paths_abc_test.ipynb`: assumptions, simulations, tests and decisions
 - `results.png`: main chart of test 1
 - `results_returning_players.png`: main chart of test 2
+- `results_both_ideas.png`: main chart of test 3
 - `requirements.txt`: Python packages
